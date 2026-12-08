@@ -92,6 +92,21 @@ Open `http://localhost:5173`. The API runs at `http://localhost:5000`.
 
 Normal users receive `403 Forbidden` for admin-only APIs and cannot change their own role or modify another user's account.
 
+## Deploy to Vercel
+
+The root `vercel.json` configures the `frontend` and `backend` as services in one Vercel project. Import the repository with its root directory set to the repository root; the service configuration handles each app's build separately. The API remains available under `/api`, and frontend routes support direct links.
+
+Add these environment variables in the Vercel project settings:
+
+| Variable | Required | Value |
+|---|---|---|
+| `MONGO_URI` | Yes | Your MongoDB Atlas connection string |
+| `JWT_SECRET` | Yes | A strong, private signing secret |
+| `VITE_API_URL` | Yes | `/api` |
+| `JWT_EXPIRES_IN` | No | Token lifetime; defaults to `7d` |
+
+`CLIENT_URL` is only needed if the frontend is hosted on a different origin; the default single-domain setup does not require it. Vercel supplies `PORT` and `NODE_ENV`. `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` are only needed when running the one-time `npm run create-admin` script, not for normal app runtime.
+
 ## Local In-Memory Database
 
 For a quick local demo without a MongoDB service installed, run the backend with `npm run dev:local`. It starts a temporary MongoDB instance in memory, so users and orders are cleared when the backend stops. For persistent data, configure `MONGO_URI` and run the backend with `npm run dev`.
